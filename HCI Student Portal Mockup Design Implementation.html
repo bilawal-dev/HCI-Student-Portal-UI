@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudentHub - Dashboard</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --blue: #2563eb;
+            --blue-light: #eff6ff;
+            --blue-mid: #bfdbfe;
+            --green: #16a34a;
+            --green-bg: #dcfce7;
+            --red: #dc2626;
+            --red-bg: #fee2e2;
+            --orange: #ea580c;
+            --orange-bg: #fff7ed;
+            --text: #111827;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --bg: #f0f4f9;
+            --card: #ffffff;
+            --radius: 14px;
+            --shadow: 0 1px 4px rgba(0, 0, 0, .07), 0 4px 16px rgba(0, 0, 0, .05);
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── NAV ─────────────────────────────────────────── */
+        nav {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--blue-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            color: var(--blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: .25rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            padding: .45rem .9rem;
+            border-radius: 8px;
+            font-size: .9rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-decoration: none;
+            transition: background .15s, color .15s;
+        }
+
+        .nav-links a:hover {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .nav-links a.active {
+            background: var(--blue-light);
+            color: var(--blue);
+        }
+
+        /* ── MAIN ────────────────────────────────────────── */
+        main {
+            flex: 1;
+            max-width: 1060px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 2.2rem 1.5rem 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        .page-header p {
+            color: var(--muted);
+            margin-top: .25rem;
+            font-size: .95rem;
+        }
+
+        /* search */
+        .search-wrap {
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .search-wrap svg {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+        }
+
+        .search-wrap input {
+            width: 100%;
+            padding: .7rem 1rem .7rem 2.6rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--card);
+            font-family: inherit;
+            font-size: .95rem;
+            color: var(--text);
+            outline: none;
+            transition: border-color .15s, box-shadow .15s;
+        }
+
+        .search-wrap input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+        }
+
+        .search-wrap input::placeholder {
+            color: var(--muted);
+        }
+
+        /* ── GRID ────────────────────────────────────────── */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        @media (max-width: 700px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ── CARD ────────────────────────────────────────── */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 1.4rem;
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .card-header h2 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .view-all {
+            font-size: .85rem;
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .view-all:hover {
+            text-decoration: underline;
+        }
+
+        /* ── ASSIGNMENT ITEM ─────────────────────────────── */
+        .assignment-item {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem 1.1rem;
+            margin-bottom: .75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            transition: border-color .15s;
+        }
+
+        .assignment-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .assignment-item:hover {
+            border-color: var(--blue-mid);
+        }
+
+        .assignment-info h3 {
+            font-size: .95rem;
+            font-weight: 600;
+            margin-bottom: .25rem;
+        }
+
+        .assignment-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem;
+            font-size: .78rem;
+            color: var(--muted);
+            margin-top: .35rem;
+        }
+
+        .assignment-meta span {
+            display: flex;
+            align-items: center;
+            gap: .25rem;
+        }
+
+        .course-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: .25rem;
+            font-size: .78rem;
+            color: var(--muted);
+        }
+
+        .btn-submit {
+            white-space: nowrap;
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            padding: .5rem 1rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: .85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .15s, transform .1s;
+        }
+
+        .btn-submit:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        /* ── GRADE ITEM ──────────────────────────────────── */
+        .grade-item {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem 1.1rem;
+            margin-bottom: .75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: border-color .15s;
+        }
+
+        .grade-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .grade-item:hover {
+            border-color: var(--blue-mid);
+        }
+
+        .grade-info h3 {
+            font-size: .95rem;
+            font-weight: 600;
+        }
+
+        .grade-info p {
+            font-size: .8rem;
+            color: var(--muted);
+            margin-top: .15rem;
+        }
+
+        .grade-info .grade-date {
+            font-size: .75rem;
+            color: var(--muted);
+            margin-top: .2rem;
+        }
+
+        .grade-score {
+            text-align: right;
+        }
+
+        .grade-score .score {
+            font-size: 1.4rem;
+            font-weight: 700;
+            font-family: 'DM Mono', monospace;
+            color: var(--text);
+        }
+
+        .grade-score .score span {
+            font-size: .85rem;
+            font-weight: 400;
+            color: var(--muted);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .2rem;
+            font-size: .72rem;
+            font-weight: 600;
+            padding: .15rem .45rem;
+            border-radius: 99px;
+            margin-top: .2rem;
+        }
+
+        .badge.up {
+            background: var(--green-bg);
+            color: var(--green);
+        }
+
+        .badge.down {
+            background: var(--red-bg);
+            color: var(--red);
+        }
+
+        /* ── NOTIFICATIONS ───────────────────────────────── */
+        .notif-card {
+            margin-bottom: 1.25rem;
+        }
+
+        .notif-header {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        .notif-badge {
+            background: var(--blue);
+            color: #fff;
+            font-size: .7rem;
+            font-weight: 700;
+            padding: .15rem .5rem;
+            border-radius: 99px;
+        }
+
+        .notif-item {
+            display: flex;
+            align-items: flex-start;
+            gap: .85rem;
+            padding: .95rem 1rem;
+            border-radius: 10px;
+            margin-top: .6rem;
+            background: var(--bg);
+            transition: background .15s;
+        }
+
+        .notif-item:hover {
+            background: var(--blue-light);
+        }
+
+        .notif-icon {
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .notif-icon.msg {
+            background: #eff6ff;
+            color: var(--blue);
+        }
+
+        .notif-icon.warn {
+            background: var(--orange-bg);
+            color: var(--orange);
+        }
+
+        .notif-icon.grade {
+            background: var(--green-bg);
+            color: var(--green);
+        }
+
+        .notif-text h4 {
+            font-size: .9rem;
+            font-weight: 600;
+        }
+
+        .notif-text p {
+            font-size: .82rem;
+            color: var(--muted);
+            margin-top: .1rem;
+        }
+
+        .notif-text small {
+            font-size: .75rem;
+            color: #9ca3af;
+            display: block;
+            margin-top: .25rem;
+        }
+
+        /* ── FOOTER ──────────────────────────────────────── */
+        footer {
+            border-top: 1px solid var(--border);
+            background: var(--card);
+            padding: 1.1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: .82rem;
+            color: var(--muted);
+            flex-wrap: wrap;
+            gap: .5rem;
+        }
+
+        footer a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--text);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ── NAVBAR ── -->
+    <nav>
+        <a href="#" class="logo">
+            <div class="logo-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                    <path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5" />
+                </svg>
+            </div>
+            StudentHub
+        </a>
+        <ul class="nav-links">
+            <li><a href="#" class="active">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1z" />
+                        <path d="M9 21V12h6v9" />
+                    </svg>
+                    Home
+                </a></li>
+            <li><a href="#">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="18" rx="2" />
+                        <path d="M16 2v4M8 2v4M3 10h18" />
+                    </svg>
+                    Assignments
+                </a></li>
+            <li><a href="#">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                    Grades
+                </a></li>
+            <li><a href="#">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    Profile
+                </a></li>
+        </ul>
+    </nav>
+
+    <!-- ── MAIN ── -->
+    <main>
+        <div class="page-header">
+            <h1>Welcome back, Alex!</h1>
+            <p>Here's what's happening with your courses today.</p>
+        </div>
+
+        <!-- Search -->
+        <div class="search-wrap">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" placeholder="Search assignments…" aria-label="Search assignments" />
+        </div>
+
+        <!-- Assignments + Grades -->
+        <div class="grid-2">
+
+            <!-- Upcoming Assignments -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Upcoming Assignments</h2>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+
+                <div class="assignment-item">
+                    <div class="assignment-info">
+                        <h3>Mathematics Problem Set #5</h3>
+                        <div class="course-tag">
+                            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="18" rx="2" />
+                                <path d="M16 2v4M8 2v4M3 10h18" />
+                            </svg>
+                            Calculus II
+                        </div>
+                        <div class="assignment-meta">
+                            <span>
+                                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                                    <path d="M16 2v4M8 2v4M3 10h18" />
+                                </svg>
+                                Mar 12, 2026
+                            </span>
+                            <span>
+                                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <polyline points="12 6 12 12 16 14" />
+                                </svg>
+                                11:59 PM
+                            </span>
+                        </div>
+                    </div>
+                    <button class="btn-submit" onclick="alert('Assignment submitted!')">Submit Assignment</button>
+                </div>
+
+                <div class="assignment-item">
+                    <div class="assignment-info">
+                        <h3>Research Paper Draft</h3>
+                        <div class="course-tag">
+                            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="18" rx="2" />
+                                <path d="M16 2v4M8 2v4M3 10h18" />
+                            </svg>
+                            English Literature
+                        </div>
+                        <div class="assignment-meta">
+                            <span>
+                                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                                    <path d="M16 2v4M8 2v4M3 10h18" />
+                                </svg>
+                                Mar 15, 2026
+                            </span>
+                            <span>
+                                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <polyline points="12 6 12 12 16 14" />
+                                </svg>
+                                5:00 PM
+                            </span>
+                        </div>
+                    </div>
+                    <button class="btn-submit" onclick="alert('Assignment submitted!')">Submit Assignment</button>
+                </div>
+
+                <div class="assignment-item">
+                    <div class="assignment-info">
+                        <h3>Lab Report: Chemical Reactions</h3>
+                        <div class="course-tag">
+                            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="18" rx="2" />
+                                <path d="M16 2v4M8 2v4M3 10h18" />
+                            </svg>
+                            Chemistry 101
+                        </div>
+                        <div class="assignment-meta">
+                            <span>
+                                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                                    <path d="M16 2v4M8 2v4M3 10h18" />
+                                </svg>
+                                Mar 18, 2026
+                            </span>
+                            <span>
+                                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <polyline points="12 6 12 12 16 14" />
+                                </svg>
+                                11:59 PM
+                            </span>
+                        </div>
+                    </div>
+                    <button class="btn-submit" onclick="alert('Assignment submitted!')">Submit Assignment</button>
+                </div>
+            </div>
+
+            <!-- Recent Grades -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Recent Grades</h2>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+
+                <div class="grade-item">
+                    <div class="grade-info">
+                        <h3>Computer Science 201</h3>
+                        <p>Midterm Exam</p>
+                        <div class="grade-date">Mar 8, 2026</div>
+                    </div>
+                    <div class="grade-score">
+                        <div class="score">92<span>/100</span></div>
+                        <div class="badge up">▲ Improved</div>
+                    </div>
+                </div>
+
+                <div class="grade-item">
+                    <div class="grade-info">
+                        <h3>Physics 101</h3>
+                        <p>Lab Report #3</p>
+                        <div class="grade-date">Mar 6, 2026</div>
+                    </div>
+                    <div class="grade-score">
+                        <div class="score">88<span>/100</span></div>
+                        <div class="badge up">▲ Improved</div>
+                    </div>
+                </div>
+
+                <div class="grade-item">
+                    <div class="grade-info">
+                        <h3>World History</h3>
+                        <p>Essay Assignment</p>
+                        <div class="grade-date">Mar 5, 2026</div>
+                    </div>
+                    <div class="grade-score">
+                        <div class="score">85<span>/100</span></div>
+                        <div class="badge down">▼ Dropped</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="card notif-card">
+            <div class="card-header">
+                <div class="notif-header">
+                    <h2>Notifications</h2>
+                    <span class="notif-badge">2 New</span>
+                </div>
+                <a href="#" class="view-all">View All</a>
+            </div>
+
+            <div class="notif-item">
+                <div class="notif-icon msg">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+                    </svg>
+                </div>
+                <div class="notif-text">
+                    <h4>New message from Prof. Johnson</h4>
+                    <p>Regarding your research proposal submission</p>
+                    <small>2 hours ago</small>
+                </div>
+            </div>
+
+            <div class="notif-item">
+                <div class="notif-icon warn">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                    </svg>
+                </div>
+                <div class="notif-text">
+                    <h4>Assignment due soon</h4>
+                    <p>Mathematics Problem Set #5 due in 2 days</p>
+                    <small>5 hours ago</small>
+                </div>
+            </div>
+
+            <div class="notif-item">
+                <div class="notif-icon grade">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                </div>
+                <div class="notif-text">
+                    <h4>Grade posted</h4>
+                    <p>Your Computer Science midterm grade is now available</p>
+                    <small>1 day ago</small>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+        <span>© 2026 StudentHub. All rights reserved.</span>
+        <div class="footer-links">
+            <a href="#">Help Center</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact Us</a>
+        </div>
+    </footer>
+</body>
+
+</html>
